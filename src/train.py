@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent
 def find_data_yaml():
     candidates = [
         # Google Colab
-        Path("/content/drive/MyDrive/project-3-data/dataset/data.yaml"),
+        Path("data/dataset/data.yaml"),
 
         # 本地端：專案根目錄
         ROOT.parent / "data" / "data.yaml",
