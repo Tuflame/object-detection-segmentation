@@ -5,6 +5,36 @@ from ultralytics import YOLO
 
 ROOT = Path(__file__).resolve().parent
 
+from pathlib import Path
+import os
+
+ROOT = Path(__file__).resolve().parent
+
+def find_data_yaml():
+    candidates = [
+        # Google Colab
+        Path("/content/drive/MyDrive/project-3-data/dataset/data.yaml"),
+
+        # 本地端：專案根目錄
+        ROOT.parent / "data" / "data.yaml",
+
+        # 本地端：src/dataset
+        ROOT / "dataset" / "data.yaml",
+
+        # 與程式相同層級的 dataset
+        ROOT.parent / "project-3-data" / "dataset" / "data.yaml",
+    ]
+
+    for path in candidates:
+        if path.exists():
+            print(f"找到 Dataset YAML: {path}")
+            return path.resolve()
+
+    raise FileNotFoundError(
+        "找不到 data.yaml，已搜尋以下位置：\n" +
+        "\n".join(str(p) for p in candidates)
+    )
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", default="yolo11m-seg.pt", help="COCO-pretrained Ultralytics segmentation checkpoint.")
@@ -28,7 +58,7 @@ def main():
         raise RuntimeError("CUDA GPU is required for the intended high-resolution training recipe.")
 
    
-    data_yaml = Path(ROOT / "dataset" / "data.yaml")
+    data_yaml = find_data_yaml()
   
     model = YOLO(args.model)
     model.train(
