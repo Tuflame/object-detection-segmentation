@@ -21,14 +21,15 @@ def main():
     parser.add_argument("--copy-paste", type=float, default=0.0)
     parser.add_argument("--lr0", type=float, default=0.0015)
     parser.add_argument("--warmup-epochs", type=float, default=3.0)
+    #.add_argument("--data-root", type=str, default=str(ROOT / "data" / "data.yaml"), help="Path to the data.yaml file.")
     args = parser.parse_args()
 
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA GPU is required for the intended high-resolution training recipe.")
 
-
-    data_yaml = ROOT / "data" / "data.yaml"
-    labels=ROOT / "data" / "labels" / "train"
+   
+    data_yaml = Path(ROOT / "dataset" / "data.yaml")
+  
     model = YOLO(args.model)
     model.train(
         data=str(data_yaml),
